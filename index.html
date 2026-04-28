@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>guizang-ppt-skill 调研报告 · 电子杂志风格网页 PPT 生成工具</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --ink-rgb: 26, 26, 26;
+      --paper: #f5f4f0;
+      --paper-rgb: 245, 244, 240;
+      --paper-tint: #e8e6e1;
+      --ink-tint: #3d3d3d;
+      --accent: #8b4513;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Noto Sans SC', 'Inter', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .slide {
+      min-height: 100vh;
+      padding: 4vh 6vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--paper) 0%, var(--paper-tint) 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: 
+        radial-gradient(ellipse at 20% 80%, rgba(var(--ink-rgb), 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(139,69,19,0.05) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    h1 {
+      font-family: 'Noto Serif SC', 'Playfair Display', serif;
+      font-size: 5vw;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 2vh;
+    }
+    h2 {
+      font-family: 'Noto Serif SC', 'Playfair Display', serif;
+      font-size: 3vw;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 1.5vh;
+      margin-top: 3vh;
+    }
+    h3 {
+      font-family: 'Noto Sans SC', 'Inter', sans-serif;
+      font-size: 1.5vw;
+      font-weight: 600;
+      margin-bottom: 1vh;
+    }
+    .lead {
+      font-size: 1.8vw;
+      font-weight: 400;
+      color: var(--ink-tint);
+      max-width: 65ch;
+    }
+    .meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.9vw;
+      color: var(--ink-tint);
+      margin-top: 3vh;
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.3em 0.8em;
+      border: 1px solid var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8vw;
+      margin-right: 0.5em;
+      margin-bottom: 0.5em;
+    }
+    .grid {
+      display: grid;
+      gap: 2vh 3vw;
+    }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: white;
+      padding: 2vh 2vw;
+      border-left: 3px solid var(--accent);
+    }
+    .card h3 {
+      font-size: 1.3vw;
+      margin-bottom: 1vh;
+    }
+    .card p {
+      font-size: 1vw;
+      color: var(--ink-tint);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2vw;
+      margin: 3vh 0;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-nb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 3vw;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: 0.9vw;
+      color: var(--ink-tint);
+      margin-top: 0.5vh;
+    }
+    .feature-list {
+      list-style: none;
+    }
+    .feature-list li {
+      padding: 1vh 0;
+      padding-left: 2vw;
+      position: relative;
+      font-size: 1.2vw;
+    }
+    .feature-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+    .code-block {
+      background: #1a1a1a;
+      color: #f5f4f0;
+      padding: 2vh 2vw;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1vw;
+      overflow-x: auto;
+      margin: 2vh 0;
+    }
+    .callout {
+      background: var(--paper-tint);
+      padding: 2vh 2vw;
+      border-left: 4px solid var(--accent);
+      margin: 2vh 0;
+    }
+    .callout p {
+      font-size: 1.1vw;
+      font-style: italic;
+    }
+    .nav-dots {
+      position: fixed;
+      bottom: 3vh;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.8em;
+      z-index: 100;
+    }
+    .nav-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink-tint);
+      opacity: 0.3;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+    .nav-dots span.active {
+      opacity: 1;
+      background: var(--ink);
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--ink);
+      width: 0%;
+      z-index: 100;
+    }
+    .light { background: var(--paper); }
+    .dark { 
+      background: var(--ink); 
+      color: var(--paper);
+    }
+    .dark .stat-nb,
+    .dark h1, .dark h2, .dark h3 { color: var(--paper); }
+    .dark .lead { color: rgba(245,244,240,0.7); }
+    .dark .meta { color: rgba(245,244,240,0.5); }
+    .dark .tag { border-color: var(--paper); }
+    @media (max-width: 768px) {
+      h1 { font-size: 8vw; }
+      h2 { font-size: 5vw; }
+      .lead { font-size: 3vw; }
+      .stat-nb { font-size: 6vw; }
+      .grid-2, .grid-3, .stat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progress"></div>
+  
+  <main id="deck">
+    <!-- Slide 1: Hero -->
+    <section class="slide hero">
+      <span class="tag">GitHub Trending</span>
+      <span class="tag">3.8K Stars</span>
+      <h1>guizang-ppt-skill<br>调研报告</h1>
+      <p class="lead">生成「电子杂志 × 电子墨水」风格的横向翻页网页 PPT，单 HTML 文件实现高端演示。</p>
+      <div class="meta">
+        <p>项目仓库 · op7418/guizang-ppt-skill</p>
+        <p>调研日期 · 2026-04-29</p>
+      </div>
+    </section>
+
+    <!-- Slide 2: 项目概述 -->
+    <section class="slide light">
+      <h2>项目概述</h2>
+      <div class="grid grid-2" style="margin-top: 3vh;">
+        <div>
+          <p class="lead">guizang-ppt-skill 是一个用于生成杂志风格网页 PPT 的 AI Skill，输出单文件 HTML，支持横向翻页、WebGL 背景动画、主题色切换等功能。</p>
+          <ul class="feature-list" style="margin-top: 3vh;">
+            <li>单 HTML 文件，无依赖构建</li>
+            <li>WebGL 流体/等高线背景</li>
+            <li>5 套预设主题色</li>
+            <li>10 种布局模板</li>
+            <li>键盘/滚轮/触屏翻页</li>
+            <li>Motion One 入场动效</li>
+          </ul>
+        </div>
+        <div>
+          <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="stat">
+              <div class="stat-nb">3.8K</div>
+              <div class="stat-label">GitHub Stars</div>
+            </div>
+            <div class="stat">
+              <div class="stat-nb">391</div>
+              <div class="stat-label">Forks</div>
+            </div>
+          </div>
+          <div class="callout">
+            <p>美学定位：像 Monocle 杂志贴上了代码后的样子。拒绝商务 PPT 风格，追求 editorial magazine 质感。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: 核心特性 -->
+    <section class="slide dark">
+      <h2>核心设计原则</h2>
+      <div class="grid grid-2" style="margin-top: 3vh;">
+        <div class="card" style="background: rgba(255,255,255,0.05); border-left-color: var(--paper);">
+          <h3 style="color: var(--paper);">1. 克制优于炫技</h3>
+          <p style="color: rgba(245,244,240,0.7);">WebGL 背景只在 hero 页透出，普通页几乎看不见。</p>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.05); border-left-color: var(--paper);">
+          <h3 style="color: var(--paper);">2. 结构优于装饰</h3>
+          <p style="color: rgba(245,244,240,0.7);">不用阴影、浮动卡片，一切靠大字号 + 字体对比 + 网格留白。</p>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.05); border-left-color: var(--paper);">
+          <h3 style="color: var(--paper);">3. 字体分工明确</h3>
+          <p style="color: rgba(245,244,240,0.7);">衬线=标题，非衬线=正文，等宽=元数据。</p>
+        </div>
+        <div class="card" style="background: rgba(255,255,255,0.05); border-left-color: var(--paper);">
+          <h3 style="color: var(--paper);">4. 图片第一公民</h3>
+          <p style="color: rgba(245,244,240,0.7);">图片只裁底部，保证顶部完整；网格用 height 固定。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: 主题色 -->
+    <section class="slide light">
+      <h2>5 套预设主题色</h2>
+      <p class="lead" style="margin-bottom: 3vh;">不允许自定义 hex 值，保护美学一致性。</p>
+      <div class="grid grid-3">
+        <div class="card">
+          <span style="font-size: 2vw;">🖋</span>
+          <h3>墨水经典</h3>
+          <p>通用 / 商业发布 / 默认选择</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 2vw;">🌊</span>
+          <h3>靛蓝瓷</h3>
+          <p>科技 / 研究 / 数据 / 技术发布会</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 2vw;">🌿</span>
+          <h3>森林墨</h3>
+          <p>自然 / 可持续 / 文化 / 非虚构</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 2vw;">🍂</span>
+          <h3>牛皮纸</h3>
+          <p>怀旧 / 人文 / 文学 / 独立杂志</p>
+        </div>
+        <div class="card">
+          <span style="font-size: 2vw;">🌙</span>
+          <h3>沙丘</h3>
+          <p>艺术 / 设计 / 创意 / 画廊</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: 布局模板 -->
+    <section class="slide light">
+      <h2>10 种页面布局</h2>
+      <div class="grid grid-2" style="margin-top: 2vh;">
+        <div>
+          <ol style="font-size: 1.1vw; line-height: 2;">
+            <li>开场封面 · Hero Title</li>
+            <li>章节幕封 · Section Divider</li>
+            <li>数据大字报 · Big Stats</li>
+            <li>左文右图 · Quote + Image</li>
+            <li>图片网格 · Image Grid</li>
+            <li>两列流水线 · Pipeline</li>
+          </ol>
+        </div>
+        <div>
+          <ol start="7" style="font-size: 1.1vw; line-height: 2;">
+            <li>悬念收束 / 问题页 · Question</li>
+            <li>大引用页 · Big Quote</li>
+            <li>并列对比 · Before / After</li>
+            <li>图文混排 · Lead Image + Side Text</li>
+          </ol>
+        </div>
+      </div>
+      <div class="callout" style="margin-top: 3vh;">
+        <p>所有布局可直接从 references/layouts.md 复制粘贴到 template.html 中使用。</p>
+      </div>
+    </section>
+
+    <!-- Slide 6: 工作流 -->
+    <section class="slide dark">
+      <h2>生成工作流</h2>
+      <div class="grid grid-2" style="margin-top: 3vh;">
+        <div>
+          <h3 style="color: var(--paper); font-size: 1.3vw;">Step 1 · 需求澄清</h3>
+          <p style="color: rgba(245,244,240,0.7); font-size: 1vw;">6 问清单：受众、时长、素材、图片、主题色、硬约束</p>
+        </div>
+        <div>
+          <h3 style="color: var(--paper); font-size: 1.3vw;">Step 2 · 拷贝模板</h3>
+          <p style="color: rgba(245,244,240,0.7); font-size: 1vw;">从 assets/template.html 复制到项目目录</p>
+        </div>
+        <div>
+          <h3 style="color: var(--paper); font-size: 1.3vw;">Step 3 · 填充内容</h3>
+          <p style="color: rgba(245,244,240,0.7); font-size: 1vw;">选择布局 + 插入图片 + 调整文案</p>
+        </div>
+        <div>
+          <h3 style="color: var(--paper); font-size: 1.3vw;">Step 4 · 对照检查</h3>
+          <p style="color: rgba(245,244,240,0.7); font-size: 1vw;">按 checklist.md 逐项自检</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: 技术栈 -->
+    <section class="slide light">
+      <h2>技术实现</h2>
+      <div class="grid grid-2" style="margin-top: 3vh;">
+        <div>
+          <h3>字体系统</h3>
+          <ul class="feature-list">
+            <li>Noto Serif SC + Playfair Display · 衬线标题</li>
+            <li>Noto Sans SC + Inter · 非衬线正文</li>
+            <li>IBM Plex Mono · 等宽元数据</li>
+          </ul>
+        </div>
+        <div>
+          <h3>交互动效</h3>
+          <ul class="feature-list">
+            <li>键盘 ← → 翻页</li>
+            <li>滚轮横向滑动</li>
+            <li>触屏手势支持</li>
+            <li>底部圆点导航</li>
+            <li>ESC 索引视图</li>
+          </ul>
+        </div>
+      </div>
+      <div class="code-block" style="margin-top: 3vh;">
+<pre># 拷贝模板命令
+mkdir -p "项目/XXX/ppt/images"
+cp "&lt;SKILL_ROOT&gt;/assets/template.html" "项目/XXX/ppt/index.html"
+
+# 本地预览
+open "项目/XXX/ppt/index.html"</pre>
+      </div>
+    </section>
+
+    <!-- Slide 8: 适用场景 -->
+    <section class="slide light">
+      <h2>适用 vs 不适用场景</h2>
+      <div class="grid grid-2" style="margin-top: 3vh;">
+        <div>
+          <h3>✓ 合适场景</h3>
+          <ul class="feature-list">
+            <li>线下分享 / 行业内部讲话</li>
+            <li>AI 新产品发布 / Demo Day</li>
+            <li>带有强烈个人风格的演讲</li>
+            <li>需要"一次做完，不用翻页工具"</li>
+          </ul>
+        </div>
+        <div>
+          <h3>✗ 不合适场景</h3>
+          <ul class="feature-list">
+            <li>大段表格数据、图表叠加</li>
+            <li>培训课件（信息密度不够）</li>
+            <li>需要多人协作编辑</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: 资源文件 -->
+    <section class="slide dark">
+      <h2>资源文件结构</h2>
+      <div class="code-block" style="margin-top: 2vh;">
+<pre>guizang-ppt-skill/
+├── SKILL.md              ← 主文档
+├── assets/
+│   ├── template.html     ← 完整可运行模板
+│   └── motion.min.js     ← Motion One 本地副本
+└── references/
+    ├── components.md     ← 组件手册
+    ├── layouts.md        ← 10 种布局骨架
+    ├── themes.md         ← 5 套主题色
+    ├── image-prompts.md  ← 配图提示词
+    └── checklist.md      ← 质量检查清单</pre>
+      </div>
+    </section>
+
+    <!-- Slide 10: 总结 -->
+    <section class="slide hero">
+      <h2>总结</h2>
+      <p class="lead" style="margin-top: 2vh;">guizang-ppt-skill 为「一人公司」场景设计，输出极具美学辨识度的单文件网页 PPT。适合追求独特视觉风格的个人演讲者、AI 产品发布会、独立创作者。</p>
+      <div class="meta" style="margin-top: 4vh;">
+        <p>GitHub · <a href="https://github.com/op7418/guizang-ppt-skill" style="color: var(--ink);">op7418/guizang-ppt-skill</a></p>
+        <p>Stars · 3.8K · Forks · 391</p>
+      </div>
+      <div style="margin-top: 3vh;">
+        <span class="tag">AI Skill</span>
+        <span class="tag">Web PPT</span>
+        <span class="tag">E-Ink Style</span>
+        <span class="tag">Single HTML</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-dots" id="navDots"></div>
+
+  <script>
+    // 初始化 Lucide 图标
+    lucide.createIcons();
+
+    // 滚动处理
+    const slides = document.querySelectorAll('.slide');
+    const progress = document.getElementById('progress');
+    const navDotsContainer = document.getElementById('navDots');
+    
+    // 创建导航点
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.addEventListener('click', () => {
+        slides[i].scrollIntoView({ behavior: 'smooth' });
+      });
+      navDotsContainer.appendChild(dot);
+    });
+    const dots = navDotsContainer.querySelectorAll('span');
+
+    // 滚动监听
+    let currentSlide = 0;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const index = Array.from(slides).indexOf(entry.target);
+          currentSlide = index;
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+          });
+          // 更新进度条
+          const progressPercent = ((index + 1) / slides.length) * 100;
+          progress.style.width = progressPercent + '%';
+        }
+      });
+    }, { threshold: 0.5 });
+
+    slides.forEach(slide => observer.observe(slide));
+
+    // 键盘导航
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        if (currentSlide < slides.length - 1) {
+          slides[currentSlide + 1].scrollIntoView({ behavior: 'smooth' });
+        }
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        if (currentSlide > 0) {
+          slides[currentSlide - 1].scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+
+    // 滚轮处理（横向翻页）
+    let wheelTimeout;
+    document.addEventListener('wheel', (e) => {
+      clearTimeout(wheelTimeout);
+      wheelTimeout = setTimeout(() => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          if (e.deltaY > 0 && currentSlide < slides.length - 1) {
+            slides[currentSlide + 1].scrollIntoView({ behavior: 'smooth' });
+          } else if (e.deltaY < 0 && currentSlide > 0) {
+            slides[currentSlide - 1].scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      }, 50);
+    }, { passive: true });
+  </script>
+</body>
+</html>
